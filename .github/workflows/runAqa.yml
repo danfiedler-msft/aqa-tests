@@ -117,14 +117,14 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.parseComment.outputs.build_parameters) }}
     steps:
-    - uses: AdoptOpenJDK/install-jdk@v1
+    - uses: AdoptOpenJDK/install-jdk@2f15d3f82051aa50984186fc1184467d0d9f87d0 # v1.1.1
       if: matrix.sdk_resource != 'customized'
       with:
         version: ${{ matrix.jdk_version }}
         source: ${{ matrix.sdk_resource }}
         sourceType: 'buildType'
         impl: ${{ matrix.jdk_impl }}
-    - uses: AdoptOpenJDK/install-jdk@v1
+    - uses: AdoptOpenJDK/install-jdk@2f15d3f82051aa50984186fc1184467d0d9f87d0 # v1.1.1
       if: matrix.sdk_resource == 'customized'
       with:
         version: ${{ matrix.jdk_version }}
@@ -150,7 +150,7 @@ jobs:
             core.setFailed(`Request failed with error ${err}`)
           }
     - name: AQA
-      uses: adoptium/run-aqa@v2
+      uses: adoptium/run-aqa@6bacb4e732ad546eda1b09665b9067cdc87651f4 # v2
       with:
          build_list: ${{ matrix.build_list }}
          target: ${{ matrix.target }}

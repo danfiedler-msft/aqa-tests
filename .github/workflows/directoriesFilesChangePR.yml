@@ -15,7 +15,7 @@ jobs:
       buildLists: ${{ steps.locations_parse.outputs.build_lists }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: jitterbit/get-changed-files@v1
+      - uses: jitterbit/get-changed-files@b17fbb00bdc0c0f63fcf166580804b4d2cdc2a42 # v1
         id: get_change
         continue-on-error: true
         with:
@@ -38,13 +38,13 @@ jobs:
         impl: [hotspot, openj9]
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: AdoptOpenJDK/install-jdk@v1
+      - uses: AdoptOpenJDK/install-jdk@2f15d3f82051aa50984186fc1184467d0d9f87d0 # v1.1.1
         with:
           version: ${{ matrix.version }}
           source: 'nightly'
           impl: ${{ matrix.impl }}
       - name: AQA
-        uses: adoptium/run-aqa@v2
+        uses: adoptium/run-aqa@6bacb4e732ad546eda1b09665b9067cdc87651f4 # v2
         with:
           build_list: ${{ matrix.build_list }}
           target: '_sanity.regular'
